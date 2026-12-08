@@ -20,8 +20,8 @@ import {Request, Response} from 'express';
 import Player, { IPlayer, PlayerStatusCode } from '../models/Player';
 import HttpStatus from '../payloads/HttpStatus';
 import Party, { IParty, PartyStatusCode } from '../models/Party';
-import Story, { EntryCharMax, EntryCountMax, IStory } from '../models/Story';
-import { LeanDocument, Types } from 'mongoose';
+import Story, { EntryCharMax, EntryCountMax, IStoryData, IEntryData } from '../models/Story';
+import { Types } from 'mongoose';
 import { IEntryRequest, IFormResponse, IResultsResponse, IEntry, IStartRoundRequest } from '../payloads/RoundPayloads';
 import { IPronouns } from '../payloads/PlayerPayloads';
 import { check } from 'express-validator';
@@ -304,7 +304,7 @@ router.get('/round/results', async (req: Request, res: Response) => {
                     stories: stories.map((s, i) => ({
                         playerName: storyPlayers[i].name,
                         pronouns: s.pronouns,
-                        entries: s.entries
+                        entries: s.entries.map(e => ({text: e.text, authorId: e.author.toHexString()}))
                     }))
                 };
 
@@ -330,15 +330,19 @@ const buildStories = async (partyId:Types.ObjectId, entryCount: number) : Promis
             }).sort({ joined: 1 });
 
             const shuffleIdxs: number[] = shuffle(players.map((p, i) => i));
+            const storyData: IStoryData[] = [];
 
-            const storyData: LeanDocument<IStory>[] = [];
             for (let i = 0; i < players.length; ++i) {
                 const form: Types.ObjectId[] = [];
-                const entries: IEntry[] = [];
+                const entries: IEntryData[] = [];
                 
-                for (let j = 0; j < entryCount; j++) {
-                    entries.push({ text: '', authorIndex: -1} );
-                    form.push(players[shuffleIdxs[(i + j) % players.length]]._id);
+                for (let j = 0; j < entryCount; j++) {  
+                    const toIndex = (i + j) % players.length;    
+                    const toPlayer = players[shuffleIdxs[toIndex]];
+                   
+                    form.push(toPlayer._id);
+                    // author id must be rectified after all the story data is created
+                    entries.push({ text: '', author: toPlayer._id}); 
                 }
 
                 storyData.push({
@@ -351,14 +355,15 @@ const buildStories = async (partyId:Types.ObjectId, entryCount: number) : Promis
                 });
             }
             
-            // we should be able to calculate these in the first pass, but my puny brain cannot figure it out
+            // set story entry authors from form arrays
             for (let i = 0; i < players.length; ++i) {
-                const authStory = storyData[i];
+                const story = storyData[i];
                 for (let j = 0; j < entryCount; j++) {
-                    const toId = authStory.form[j];
-                    const toStoryIdx = storyData.findIndex(s => s.player.equals(toId));
-                    if (toStoryIdx !== -1) {
-                        storyData[toStoryIdx].entries[j].authorIndex = i;
+                    const toId = story.form[j];
+                    let toStory = storyData.find(s => s.player.equals(toId));
+
+                    if (toStory) {
+                        toStory.entries[j].author = story.player;
                     } else {
                         throw new Error('Missing story to set entry author.');
                     }

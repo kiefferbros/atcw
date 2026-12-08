@@ -49,39 +49,43 @@ case $1 in
 		;;
 
 	build-prod)
-		docker-compose --env-file ./docker.env build --progress=plain
+		docker compose --env-file ./docker.env build --progress=plain
 		;;
 
 	up-prod)
-		docker-compose --env-file ./docker.env up -d
+		docker compose --env-file ./docker.env up -d
 		;;
 	
 	up-db)
-		docker-compose --env-file ./docker.env up -d db
+		docker compose --env-file ./docker.env up -d db
+		;;
+
+	up-db-dev)
+		docker compose --env-file ./docker.dev.env -f docker-compose.yml -f docker-compose.dev.yml up -d db
 		;;
 
 	up-backend-prod)
-		docker-compose --env-file ./docker.env up -d backend
+		docker compose --env-file ./docker.env up -d backend
 		;;
 
 	build-dev)
-		docker-compose --env-file ./docker.dev.env -f docker-compose.yml -f docker-compose.dev.yml build --progress=plain
+		docker compose --env-file ./docker.dev.env -f docker-compose.yml -f docker-compose.dev.yml build --progress=plain
 		;;
 
 	up-build-dev)
-		docker-compose --env-file ./docker.dev.env -f docker-compose.yml -f docker-compose.dev.yml up --build --force-recreate --renew-anon-volumes -d
+		docker compose --env-file ./docker.dev.env -f docker-compose.yml -f docker-compose.dev.yml up --build --force-recreate --renew-anon-volumes -d
 		;;
 
 	up-dev)
-		docker-compose --env-file ./docker.dev.env -f docker-compose.yml -f docker-compose.dev.yml up -d
+		docker compose --env-file ./docker.dev.env -f docker-compose.yml -f docker-compose.dev.yml up -d
 		;;
 
 	up-backend-dev)
-		docker-compose --env-file ./docker.dev.env -f docker-compose.yml -f docker-compose.dev.yml up -d backend
+		docker compose --env-file ./docker.dev.env -f docker-compose.yml -f docker-compose.dev.yml up -d backend
 		;;
 
 	down)
-		docker-compose --env-file ./docker.env down
+		docker compose --env-file ./docker.env down
 		;;
 	*)
 		echo "Unrecognized command: $1" 

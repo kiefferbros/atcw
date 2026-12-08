@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import jwt from 'jsonwebtoken';
+import jwt, { JwtPayload, VerifyErrors } from 'jsonwebtoken';
 import fs from 'fs/promises'
 
 export default class JWTService {
@@ -45,7 +45,7 @@ export default class JWTService {
     public async verify<T extends object = any>(token: string): Promise<T | undefined> {
         const secret = await this._getSecret();
         return new Promise((resolve, reject) => {
-            jwt.verify(token, secret, (err:Error|null, decoded: object|undefined) => {
+            jwt.verify(token, secret, (err:VerifyErrors|null, decoded: JwtPayload|string|undefined) => {
                 if (!err) {
                     resolve(decoded as T);
                 } else {

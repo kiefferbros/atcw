@@ -72,9 +72,11 @@ export interface IPartyStatusResponse {
 /**
  * @typedef PlayerStatus
  * @param {string} name.required - Name of player
+ * @param {string} authorId.required - author id of player
  * @param {number} code.required - Status of player (0 InLobby, 1 Playing, 2 Done, 3 Left)
  */
 export interface IPlayerStatus {
     name: string;
+    authorId: string;
     code: PlayerStatusCode;
 }
