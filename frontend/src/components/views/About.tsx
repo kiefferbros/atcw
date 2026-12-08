@@ -26,10 +26,11 @@ import { INavProps } from '../NavProps';
 import { formatStory } from '../../util/StoryUtil';
 import { IEntry } from '../../services/api_client/Types';
 
-const blank: IEntry = { text: '___', authorIndex: -1 };
+const blank: IEntry = { text: '___', authorId: '' };
 
 const templateStory = formatStory({
     playerName: 'Dirk Karks',
+    playerId: '',
     pronouns: { first: 'fem', second: 'masc' },
     entries: [blank, blank, blank, blank, blank, blank, blank, blank]
 })

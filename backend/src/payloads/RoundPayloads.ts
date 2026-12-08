@@ -63,6 +63,7 @@ export interface IResultsResponse {
  */
 export interface IResultsStory {
     playerName: string;
+    playerId: string;
     pronouns: IPronouns;
     entries: IEntry[];
 }

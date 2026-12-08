@@ -303,6 +303,7 @@ router.get('/round/results', async (req: Request, res: Response) => {
                     round: party.round,
                     stories: stories.map((s, i) => ({
                         playerName: storyPlayers[i].name,
+                        playerId: storyPlayers[i]._id.toHexString(),
                         pronouns: s.pronouns,
                         entries: s.entries.map(e => ({text: e.text, authorId: e.author.toHexString()}))
                     }))

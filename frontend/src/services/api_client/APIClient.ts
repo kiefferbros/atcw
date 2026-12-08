@@ -38,7 +38,7 @@ export default class APIClient {
     constructor (serviceUrl:string, timeout:number, statusInterval:number)
     {
         this._baseURL = serviceUrl;
-        this._accessToken = localStorage.getItem(accessTokenKey);
+        this._accessToken = sessionStorage.getItem(accessTokenKey) ?? localStorage.getItem(accessTokenKey);
         this._partyCode = null;
 
         this._timeout = timeout;
@@ -49,11 +49,12 @@ export default class APIClient {
 
     public shutdown(): void {
         Debug.log('shutdown api service.');
-        this._endSession();
+        this._endSession(false);
     }
 
     private _startSession(sessionData:IJoinResponse): void {
         localStorage.setItem(accessTokenKey, sessionData.accessToken);
+        sessionStorage.setItem(accessTokenKey, sessionData.accessToken);
         this._accessToken = sessionData.accessToken;
         this._partyCode = sessionData.partyCode;
 
@@ -61,8 +62,14 @@ export default class APIClient {
         this._intervalHandle = setInterval(this._partyStatusPulse.bind(this), this._statusInterval);
     }
 
-    private _endSession(): void {
-        localStorage.removeItem(accessTokenKey);
+    private _endSession(removeAccessCache: boolean): void {
+        if (removeAccessCache) {
+            if (localStorage.getItem(accessTokenKey) === this._accessToken)
+            {
+                localStorage.removeItem(accessTokenKey);
+            }
+            sessionStorage.removeItem(accessTokenKey);
+        }
         this._accessToken = null;
         this._partyCode = null;
         this._cachedStatus = undefined;
@@ -137,6 +144,7 @@ export default class APIClient {
      */
     public async createParty(playerName: string, pronouns: IPronouns, cancelToken?: CancelToken): Promise<IJoinResponse> {
         localStorage.removeItem(accessTokenKey);
+        sessionStorage.removeItem(accessTokenKey);
         this._accessToken = null;
 
         const payload: ICreatePartyRequest = {
@@ -198,7 +206,7 @@ export default class APIClient {
     public async leaveParty(cancelToken?: CancelToken): Promise<void> {
         await axios.post(`${this._baseURL}/player/leave`, {}, this._requestConfig(cancelToken));
 
-        this._endSession();
+        this._endSession(true);
     }
 
     /**
