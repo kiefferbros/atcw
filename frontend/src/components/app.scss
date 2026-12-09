@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-@import './variables.scss';
+@use 'variables.scss';
 
 @font-face {
     font-family: "Poppins";
@@ -43,9 +43,9 @@
 } 
 
 .app {
-    font-family: $default-font;
+    font-family: variables.$default-font;
     color: var(--text-color);
-    font-size: $default-font-size;
+    font-size: variables.$default-font-size;
     background-color: var(--background-color);
 }
 
@@ -62,11 +62,11 @@ a {
 }
 
 h1 {
-    font-size: $h1-font-size;
+    font-size: variables.$h1-font-size;
     margin: 0 0 8px 0;
 }
 
 h2 {
-    font-size: $h2-font-size;
+    font-size: variables.$h2-font-size;
     margin: 0;
 }

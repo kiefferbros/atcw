@@ -27,6 +27,7 @@ import { Types } from 'mongoose';
 import Story from '../models/Story';
 import { check } from 'express-validator';
 import sanitize from 'mongo-sanitize';
+import { randomUUID } from 'node:crypto';
 
 class PartyLimitError extends Error { }
 class DuplicateNameError extends Error { }
@@ -163,19 +164,19 @@ router.get('/party/status', async (req: Request, res: Response) => {
                     $or: [
                         { $and: [{ 
                             round: { $eq: party.round } },
-                            { status: { $ne: party.status === PartyStatusCode.InLobby ? PlayerStatusCode.Left : -1 } }
+                            { status: { $ne: party.status === PartyStatusCode.InLobby ? PlayerStatusCode.Left : PlayerStatusCode.Invalid } }
                         ]},
                         { status: { $ne: PlayerStatusCode.Left } }
                     ]
                 }
-            ]});
+            ]}).sort({ joined: 1 });
 
             const payload:IPartyStatusResponse = {
                 code: party.status,
                 round: party.round,
                 playerIndex: players.findIndex(p => p._id.equals(player._id)),
                 players: players.map<IPlayerStatus>(player => { 
-                    return { name: player.name, code: player.status }
+                    return { name: player.name, authorId: player._id.toHexString(), code: player.status }
                 })
             }
 
@@ -193,7 +194,8 @@ const joinParty = async (party: IParty, name: string, pronouns: IPronouns): Prom
     const playerData = {
         party: party._id,
         name: name,
-        pronouns: pronouns
+        pronouns: pronouns,
+        authorId: Types.UUID.createFromHexString(randomUUID())
     }
 
     const player = await Player.create(playerData);

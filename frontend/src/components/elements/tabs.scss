@@ -15,14 +15,14 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-@import '../variables.scss';
+@use '../variables.scss';
 
 .button {
     padding: 16px 20px 8px;
     background-color: transparent;
     border: none;
-    font-family: $default-font;
-    font-size: $default-font-size;
+    font-family: variables.$default-font;
+    font-size: variables.$default-font-size;
     line-height: 24px;
     font-weight: bold;
     display: inline-flex;

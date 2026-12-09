@@ -17,9 +17,9 @@
 
 import { PronounForm } from '../services/PronounService';
 import {text, pronouns} from '../services';
-import { IStory } from 'services/api_client';
+import { IStory } from '../services/api_client';
 import { capitalize } from './TextUtil';
-import { IEntry } from 'services/api_client/Types';
+import { IEntry } from '../services/api_client/Types';
 import questionData from '../data/questions.json';
 import { IFormQuestion } from '../components/containers/RoundFormContainer';
 import Debug from './Debug';
@@ -44,15 +44,18 @@ const entryText = (entries: readonly IEntry[], index: number, stories?: readonly
 
     if (stories) {
         const missingFormat = text.get(questions[index].missingKey);
+
+        const authorStory = stories.find(s => s.playerId === entries[index].authorId);
+        const authorName = authorStory?.playerName ?? 'Someone';
         if (missingFormat) {
             return missingFormat.replace(
                 /\*p\*/g,
-                stories[entries[index].authorIndex].playerName
+                authorName
             );
         }
 
         Debug.log(`Missing format text for key ${questions[index].missingKey} is not defined!`);
-        return stories[entries[index].authorIndex].playerName;
+        return authorName;
     }
 
     return entries[index].text;
@@ -64,7 +67,7 @@ export const formatStories = (stories: readonly IStory[]): IFormattedStory[] => 
 
 export const formatStory = (story: IStory, stories?: readonly IStory[]): IFormattedStory => {
     const title = text.get('lobby/story_title').replace(/\*p\*/g, story.playerName);
-    const body = text.get('lobby/story_format').split('\n');
+    const body = text.get('lobby/story_format').split('\n\n');
 
     for (let i = 0; i < body.length; i++) {
         body[i] = body[i].replace(formatMatch, m => {

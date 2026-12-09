@@ -35,7 +35,7 @@ import Results from '../contentBlocks/Results';
 import HelpCTA from '../sections/HelpCTA';
 import { formatStories, IFormattedStory } from '../../util/StoryUtil';
 import { INavigator } from '../Navigation';
-import { IPlayerListItemProps } from 'components/sections/PlayerListItem';
+import { IPlayerListItemProps } from '../sections/PlayerListItem';
 
 
 const useLobbyState = (nav: INavigator<ViewName>): [IPartyStatus | undefined, GameState, readonly IPlayerListItemProps[]] => {

@@ -30,11 +30,12 @@ export enum PartyStatusCode {
 export interface IParty extends Document {
     code: string;
     expiration: Date;
+    players: Types.ObjectId[];
     round: number;
     status: PartyStatusCode;
 }
 
-const PartySchema: Schema = new Schema({
+const PartySchema : Schema<IParty> = new Schema<IParty>({
     code: {
         type: String,
         required: true,

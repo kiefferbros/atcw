@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-@import '../variables.scss';
+@use '../variables.scss';
 
 .helpCTA{
     display: block;
@@ -31,7 +31,7 @@
 
 .helpCTA p {
     margin: 0;
-    font-size: $default-font-size;
+    font-size: variables.$default-font-size;
 }
 
 .hero{

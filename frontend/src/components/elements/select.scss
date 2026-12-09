@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-@import '../variables.scss';
+@use '../variables.scss';
 
 .selectArea {
     display: flex;
@@ -31,8 +31,8 @@
     }
     &__select {
         display: inline-block;
-        font-size: $default-font-size;
-        font-family: $default-font;
+        font-size: variables.$default-font-size;
+        font-family: variables.$default-font;
         font-weight: bold;
         color: var(--secondary-juxta);
         line-height: 1.3;
@@ -69,7 +69,7 @@
     &:not([data='']) {
         .select__label {
             padding-top: 8px;
-            font-size: $small-font-size;
+            font-size: variables.$small-font-size;
             line-height: 14px;
         }
         .select__select {
