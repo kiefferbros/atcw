@@ -1,11 +1,10 @@
 # And the Consequences Were
-And the Consequences Were (atcw) is a madlib-like game where player fill in story templates to create stories together. It is based on the pen and paper game called Consequences aka He Said, She Said. Its frontend is a Reactjs app, and its backend is an Expressjs app with a MongoDB database. The project is containerized with Docker.
+And the Consequences Were (atcw) is a madlib-like game where player fill in story templates to create stories together. It is based on the pen and paper game called Consequences aka He Said, She Said. Its frontend is a Reactjs app, and its backend is an Expressjs app with a MongoDB database. The project is containerized with Docker.s
 
 ## Requirements
-1. Node 16 or later
-2. NPM 7 or later
-3. Docker
-4. Docker Compose
+1. Node 26 or later
+2. NPM 12 or later
+3. Docker 28
 
 ## Setup
 1. In your terminal navigate to the project directory and run `./docker.sh setup` This creates project secrets (database credentials, jwt key, selfsigned dev ssl keys and certs), a docker volume for persistent database data, and an enviroment variables file for docker production builds
@@ -24,7 +23,7 @@ See docker shell script for additional docker shortcuts
 
 ## Running Database Container Only
 1. Start Docker
-2. `./docker.sh up-db`
+2. `./docker.sh up-db` or `./docker.sh up-db-dev`
 
 ## Shutdown Containers
 `./docker.sh down`
@@ -33,7 +32,7 @@ See docker shell script for additional docker shortcuts
 You can develop locally outside of docker containers too.
 
 ### Backend Only
-1. `./docker.sh up-db`
+1. `./docker.sh up-db-dev
 2. `cd backend`
 3. `npm install`
 4. `npm run dev`
