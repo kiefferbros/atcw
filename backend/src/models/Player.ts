@@ -24,7 +24,8 @@ export enum PlayerStatusCode {
     InLobby,
     Playing,
     Done,
-    Left
+    Left,
+    Invalid,
 }
 
 export interface IPlayer extends Document {
@@ -49,7 +50,7 @@ export const pronounsNestedSchema = {
     }
 };
 
-const playerSchema = new Schema({
+const playerSchema : Schema<IPlayer> = new Schema<IPlayer>({
     name: {
         type: Schema.Types.String,
         required: true,

@@ -63,6 +63,7 @@ export interface IResultsResponse {
  */
 export interface IResultsStory {
     playerName: string;
+    playerId: string;
     pronouns: IPronouns;
     entries: IEntry[];
 }
@@ -70,9 +71,9 @@ export interface IResultsStory {
 /**
  * @typedef Entry
  * @property {string} text - text of entry
- * @property {number} authorIndex - index of author in the results response stories array
+ * @property {string} authorId - id of author in the results response stories array
  */
 export interface IEntry {
     text: string;
-    authorIndex: number;
+    authorId?: string;
 }

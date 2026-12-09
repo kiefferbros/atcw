@@ -82,13 +82,14 @@ export interface IResultsResponse {
 
 export interface IStory {
     playerName: string;
+    playerId: string;
     pronouns: IPronouns;
     entries: readonly IEntry[];
 }
 
 export interface IEntry {
     text: string;
-    authorIndex: number;
+    authorId: string;
 }
 
 export interface ICreatePartyRequest {

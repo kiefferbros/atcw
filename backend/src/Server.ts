@@ -23,7 +23,7 @@ import fs from 'fs/promises';
 import cors from 'cors';
 import {corsOptions} from './support/cors';
 import apiRouter from "./routes"
-import { swaggerOptions } from './support/swagger';
+//import { swaggerOptions } from './support/swagger';
 
 // Setup
 // -----
@@ -46,23 +46,22 @@ export const serverPromise = new Promise<Server>(async (resolve, reject) => {
 		const passwordStr = (await fs.readFile(passFile)).toString();
 
 		await mongoose.connect(dbURL, {
-			useNewUrlParser: true,
-			useUnifiedTopology: true,
-			useCreateIndex: true,
-			poolSize: 5,
+			autoIndex: true,
+			maxPoolSize: 5,
 			auth: {
-				user: userStr,
+				username: userStr,
 				password: passwordStr
 			}
 		});
-
+		
+		/*
 		// Swagger Documentation
-		// ---------------------
 		if (process.env.NODE_ENV === 'development') {
 			const swagger = (await import('express-swagger-generator')).default;
 			const swaggerMiddleware = swagger(app);
 			swaggerMiddleware(swaggerOptions);
 		}
+		*/
 
 		const server: Server =  app.listen(port, () => {
 			console.log('App listening on port: ' + port);

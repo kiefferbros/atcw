@@ -22,6 +22,7 @@ import HttpStatus from '../src/payloads/HttpStatus';
 import { IPartyStatusResponse } from '../src/payloads/PartyPayloads';
 import { IEntryRequest, IFormResponse, IResultsResponse, IStartRoundRequest } from '../src/payloads/RoundPayloads';
 import { createParty, IResponseRef, ISpecPlayer, playerNames, waitForPartyStatus, API_URL } from './support/SpecGlobals';
+import Player, { IPlayer } from '../src/models/Player';
 
 const createPartyAndStartRound = async (names:string[], entryCount: number): Promise<ISpecPlayer[]> => {
     if (names.length < 2) {
@@ -108,14 +109,15 @@ const itActsLikeAResultsResponse = (ref: IResponseRef<IResultsResponse>, playerC
 
     it('Entries', () => {
         expect(ref.response?.data.stories.every(story => story.entries?.length == entryCount)).toBeTrue();
-        expect(ref.response?.data.stories.every(story => story.entries.every(e => e.authorIndex >= 0 && e.authorIndex < playerCount))).toBeTrue();
+        expect(ref.response?.data.stories.every(story => story.entries.every(e => e.authorId))).toBeTrue();
     });
 }
 
 describe('Round', () => {
     describe('POST /round/start', () => {
         let res: AxiosResponse;
-        let stories: IStory[];
+        let dbStories: IStory[];
+        let dbPlayers: IPlayer[];
         const playerCount = 12;
         const entryCount = 8;
         beforeAll(async () => {
@@ -125,10 +127,17 @@ describe('Round', () => {
 
                 await waitForPartyStatus(PartyStatusCode.Playing, players[0].config);
 
-                stories = await Story.find({
+                dbStories = await Story.find({
                     round: 1,
                     party: players[0].response.data.partyId
                 });
+
+                dbPlayers = await Player.find({
+                    party: players[0].response.data.partyId
+                }).sort({ joined: 1 });
+
+                // sort stories by player join order
+                dbStories.sort((a, b) => dbPlayers.findIndex(p => p._id.equals(a.player)) - dbPlayers.findIndex(p => p._id.equals(b.player)));
             } catch (err:any) {
                 res = err.response;
             }
@@ -139,20 +148,37 @@ describe('Round', () => {
         });
 
         it("Stories", () => {
-            expect(stories.length).toEqual(playerCount);
+            expect(dbStories.length).toEqual(playerCount);
         });
 
-        it("Entry Author Indices", () => {
-            expect(stories.every((authStory, i) => {
+        it("Entry Author Matches Associated Story Form ", () => {
+            for (const dbStory of dbStories)
+            {
+                const storyPlayer = dbPlayers.find(p => p._id.equals(dbStory.player));
+                expect(storyPlayer).toBeDefined();
+                if (!storyPlayer) {
+                    return;
+                } 
+
                 for (let j = 0; j < entryCount; j++) {
-                    const toId = authStory.form[j];
-                    const toStoryIdx = stories.findIndex(s => s.player.equals(toId));
-                    if (toStoryIdx === -1 || stories[toStoryIdx].entries[j].authorIndex !== i) {
-                        return false;
+                    const toId = dbStory.form[j];
+
+                    const toStory = dbStories.find(s => s.player.equals(toId));
+                    expect(toStory).toBeDefined();
+                    if (!toStory)
+                    {
+                        return;
+                    }
+
+                    const authPlayerId = toStory.entries[j].author;
+                    expect(authPlayerId.toHexString()).toBe(dbStory.player.toHexString());
+                    
+                    if (!authPlayerId.equals(dbStory.player))
+                    {
+                        return;
                     }
                 }
-                return true;
-            })).toBeTrue();
+            }
         });
     });
 

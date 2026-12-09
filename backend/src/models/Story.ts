@@ -18,32 +18,39 @@
 import { model, Schema, Model, Document, Types } from 'mongoose';
 import { IPronouns } from '../payloads/PlayerPayloads';
 import { pronounsNestedSchema } from './Player';
-import { IEntry } from '../payloads/RoundPayloads';
 
 export const EntryCharMax: number = 1024;
 export const EntryCountMax: number = 64;
 
-export interface IStory extends Document {
+export interface IEntryData {
+    text: string;
+    author: Types.ObjectId; // player id of the author of this story entry
+}
+
+export interface IStoryData {
     party: Types.ObjectId;
     player: Types.ObjectId;
     round: number;
     pronouns: IPronouns;
-    entries: IEntry[];
-    form: Types.ObjectId[]; // player id of the story this player will write too
+    entries: IEntryData[];
+    form: Types.ObjectId[]; // player id of the story this player will write to
 }
 
-const entryScheme: Schema = new Schema({
+export interface IStory extends IStoryData, Document {}
+
+const entryScheme: Schema = new Schema<IEntryData>({
     text: {
         type: Schema.Types.String,
         default: ''
     },
-    authorIndex: {
-        type: Schema.Types.Number,
-        default: -1
+    author: {
+        type: Schema.Types.ObjectId,
+        ref: 'Player',
+        required: true
     }
 });
 
-const storySchema: Schema = new Schema({
+const storySchema: Schema<IStory> = new Schema<IStory>({
     player: {
         type: Schema.Types.ObjectId,
         ref: 'Player',

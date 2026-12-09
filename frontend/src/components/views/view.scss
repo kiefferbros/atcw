@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-@import '../variables.scss';
+@use '../variables.scss';
 
 .viewArea {
     width: 100vw;
@@ -52,14 +52,14 @@
 }
 
 .headline {
-    font-size: $headline-font-size;
+    font-size: variables.$headline-font-size;
     line-height: 60px;
     font-weight: 300;
     margin: 0 0 32px 0;
 }
 
 .smallPrint {
-    font-size: $small-font-size;
+    font-size: variables.$small-font-size;
 }
 
 .listArea {

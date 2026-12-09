@@ -54,16 +54,18 @@ export default class PreferencesService {
     }
 
     public get<T extends Primitive>(key: string): T | undefined {
-        const strValue = localStorage.getItem(key);
+        const strValue = sessionStorage.getItem(key) ?? localStorage.getItem(key);
         return strValue ? strValue as T : undefined;
     }
 
     public set<T extends Primitive>(key: string, value: T): void {
         localStorage.setItem(key, value.toString());
+        sessionStorage.setItem(key, value.toString());
     }
 
     public remove(key: string) {
         localStorage.removeItem(key);
+        sessionStorage.removeItem(key);
     }
 
     public getTemp<T>(key: string): T | undefined {
