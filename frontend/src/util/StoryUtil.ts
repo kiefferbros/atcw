@@ -17,9 +17,9 @@
 
 import { PronounForm } from '../services/PronounService';
 import {text, pronouns} from '../services';
-import { IStory } from 'services/api_client';
+import { IStory } from '../services/api_client';
 import { capitalize } from './TextUtil';
-import { IEntry } from 'services/api_client/Types';
+import { IEntry } from '../services/api_client/Types';
 import questionData from '../data/questions.json';
 import { IFormQuestion } from '../components/containers/RoundFormContainer';
 import Debug from './Debug';

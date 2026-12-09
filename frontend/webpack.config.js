@@ -1,5 +1,6 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const DiagnosticsPlugin = require('diagnostics-webpack-plugin')
 const path = require('path');
 const { DefinePlugin } = require('webpack');
 const webpack = require('webpack');
@@ -19,12 +20,6 @@ module.exports = {
             {
                 test: /\.html$/,
                 use: 'html-loader'
-            },
-            {
-                test: /\.tsx?$/,
-                enforce: 'pre',
-                exclude: /node_modules/,
-                use: 'tslint-loader'
             },
             {
                 test: /\.(t|j)sx?$/,
@@ -67,7 +62,13 @@ module.exports = {
         ]
     },
     resolve: {
-        extensions: ['', '.webpack.js', '.web.js', '.js', '.jsx', '.ts', '.json', '.tsx', '.css', '.scss', '.sass']
+        extensions: ['', '.webpack.js', '.web.js', '.js', '.jsx', '.ts', '.json', '.tsx', '.css', '.scss', '.sass'],
+        extensionAlias: {
+            ".js": [".js", ".ts"],
+            ".jsx": [".jsx", ".tsx"],
+            ".cjs": [".cjs", ".cts"],
+            ".mjs": [".mjs", ".mts"]
+        }
     },
     node: {
         global: false,
@@ -96,6 +97,11 @@ module.exports = {
             template: "./src/index.html",
             filename: "./index.html",
             inject: true
+        }),
+        new DiagnosticsPlugin({
+            checks: [
+                { use: "typescript", extensions: ["ts", "tsx"] }
+            ],
         })
     ] : [
         definePlugin,

@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-@import '../variables.scss';
+@use '../variables.scss';
 
 .input {
     position: relative;
@@ -40,8 +40,8 @@
         padding: 14px 0px;
         border: none;
         border-bottom: 1px solid var(--background-color-offset);
-        font-size: $default-font-size;
-        font-family: $default-font;
+        font-size: variables.$default-font-size;
+        font-family: variables.$default-font;
         resize: none;
         overflow: hidden;
         // transition: 0.2s;
@@ -50,7 +50,7 @@
             padding: 22px 0px 6px;
             & ~ .input__label {
                 top: 0;
-                font-size: $small-font-size;
+                font-size: variables.$small-font-size;
                 padding-top: 5px;
                 line-height: 16px;
             }
@@ -76,19 +76,19 @@
         top: 0;
         left: 0;
         padding: 14px 0px;
-        font-size: $default-font-size;
+        font-size: variables.$default-font-size;
         line-height: 28px;
         pointer-events: none;
         transition: 0.3s;
     }
 
     &__largeLabel {
-        font-size: $h1-font-size;
+        font-size: variables.$h1-font-size;
         font-weight: bold;
     }
 
     &__helperText {
-        font-size: $small-font-size;
+        font-size: variables.$small-font-size;
         margin: 4px 0px;
         min-height: 24px;
     }
@@ -102,7 +102,7 @@
         }
         .input__label {
             top: 0;
-            font-size: $small-font-size;
+            font-size: variables.$small-font-size;
             padding-top: 5px;
             line-height: 16px;
         }

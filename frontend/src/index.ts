@@ -25,7 +25,7 @@ if (inviteCode) {
     // redirects
     window.location.search = '';
 } else {
-    import(/* webpackChunkName: "App" */'./components/App').then((module) => {
+    import(/* webpackChunkName: "app" */'./components/App').then((module) => {
         const renderApp = module.default;
         renderApp();
     });
